@@ -25,38 +25,52 @@ class _NutritionScreenState extends State<NutritionScreen> {
       isScrollControlled: true,
       backgroundColor: AppTheme.surface,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       builder: (ctx) {
         return Padding(
           padding: EdgeInsets.only(
             left: 20,
             right: 20,
-            top: 20,
-            bottom: MediaQuery.of(ctx).viewInsets.bottom + 20,
+            top: 24,
+            bottom: MediaQuery.of(ctx).viewInsets.bottom + 24,
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               const Text(
-                'Log Meal',
+                'Log Nutrition',
                 style: TextStyle(
                   fontSize: 20,
-                  fontWeight: FontWeight.bold,
-                  color: AppTheme.textPrimary,
+                  fontWeight: FontWeight.w800,
+                  color: Colors.white,
                 ),
               ),
               const SizedBox(height: 16),
               TextField(
                 controller: _mealNameController,
-                decoration: const InputDecoration(labelText: 'Meal Name (e.g. Chicken & Rice)'),
+                style: const TextStyle(color: Colors.white),
+                decoration: InputDecoration(
+                  labelText: 'Meal Name (e.g. Oatmeal & Protein)',
+                  labelStyle: const TextStyle(color: AppTheme.textSecondary),
+                  filled: true,
+                  fillColor: AppTheme.surfaceMuted,
+                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
+                ),
               ),
               const SizedBox(height: 12),
               TextField(
                 controller: _caloriesController,
                 keyboardType: TextInputType.number,
-                decoration: const InputDecoration(labelText: 'Calories (kcal)'),
+                style: const TextStyle(color: Colors.white),
+                decoration: InputDecoration(
+                  labelText: 'Calories (kcal)',
+                  labelStyle: const TextStyle(color: AppTheme.textSecondary),
+                  filled: true,
+                  fillColor: AppTheme.surfaceMuted,
+                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
+                ),
               ),
               const SizedBox(height: 12),
               Row(
@@ -65,7 +79,14 @@ class _NutritionScreenState extends State<NutritionScreen> {
                     child: TextField(
                       controller: _proteinController,
                       keyboardType: TextInputType.number,
-                      decoration: const InputDecoration(labelText: 'Protein (g)'),
+                      style: const TextStyle(color: Colors.white),
+                      decoration: InputDecoration(
+                        labelText: 'Protein (g)',
+                        labelStyle: const TextStyle(color: AppTheme.textSecondary),
+                        filled: true,
+                        fillColor: AppTheme.surfaceMuted,
+                        border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
+                      ),
                     ),
                   ),
                   const SizedBox(width: 8),
@@ -73,7 +94,14 @@ class _NutritionScreenState extends State<NutritionScreen> {
                     child: TextField(
                       controller: _carbsController,
                       keyboardType: TextInputType.number,
-                      decoration: const InputDecoration(labelText: 'Carbs (g)'),
+                      style: const TextStyle(color: Colors.white),
+                      decoration: InputDecoration(
+                        labelText: 'Carbs (g)',
+                        labelStyle: const TextStyle(color: AppTheme.textSecondary),
+                        filled: true,
+                        fillColor: AppTheme.surfaceMuted,
+                        border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
+                      ),
                     ),
                   ),
                   const SizedBox(width: 8),
@@ -81,7 +109,14 @@ class _NutritionScreenState extends State<NutritionScreen> {
                     child: TextField(
                       controller: _fatsController,
                       keyboardType: TextInputType.number,
-                      decoration: const InputDecoration(labelText: 'Fats (g)'),
+                      style: const TextStyle(color: Colors.white),
+                      decoration: InputDecoration(
+                        labelText: 'Fats (g)',
+                        labelStyle: const TextStyle(color: AppTheme.textSecondary),
+                        filled: true,
+                        fillColor: AppTheme.surfaceMuted,
+                        border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
+                      ),
                     ),
                   ),
                 ],
@@ -120,9 +155,10 @@ class _NutritionScreenState extends State<NutritionScreen> {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppTheme.primary,
                   foregroundColor: Colors.black,
-                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  padding: const EdgeInsets.symmetric(vertical: 16),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                 ),
-                child: const Text('Add Meal', style: TextStyle(fontWeight: FontWeight.bold)),
+                child: const Text('Add to Log', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
               ),
             ],
           ),
@@ -134,11 +170,12 @@ class _NutritionScreenState extends State<NutritionScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppTheme.background,
       appBar: AppBar(
         title: const Text('Nutrition Log'),
         actions: [
           IconButton(
-            icon: const Icon(Icons.add_circle, color: AppTheme.primary, size: 28),
+            icon: const Icon(Icons.add_circle_rounded, color: AppTheme.primary, size: 28),
             onPressed: _showAddMealDialog,
           ),
         ],
@@ -155,50 +192,52 @@ class _NutritionScreenState extends State<NutritionScreen> {
             children: [
               // Summary Totals
               Padding(
-                padding: const EdgeInsets.all(16.0),
+                padding: const EdgeInsets.all(20.0),
                 child: Container(
-                  padding: const EdgeInsets.all(16),
+                  padding: const EdgeInsets.all(20),
                   decoration: BoxDecoration(
                     color: AppTheme.surface,
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: AppTheme.surfaceLight),
+                    borderRadius: BorderRadius.circular(24),
+                    border: Border.all(color: AppTheme.surfaceBorder),
                   ),
                   child: Column(
                     children: [
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          const Text('Total Calories Today',
-                              style: TextStyle(fontWeight: FontWeight.w600)),
+                          const Text(
+                            'Total Calories',
+                            style: TextStyle(fontWeight: FontWeight.w700, color: AppTheme.textSecondary),
+                          ),
                           Text(
                             '$totalCalories kcal',
                             style: const TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.bold,
-                              color: AppTheme.primary,
+                              fontSize: 22,
+                              fontWeight: FontWeight.w900,
+                              color: Colors.white,
                             ),
                           ),
                         ],
                       ),
-                      const SizedBox(height: 12),
+                      const SizedBox(height: 16),
                       Row(
                         children: [
                           MacroCard(
                             label: 'Protein',
                             value: '${totalProtein.toStringAsFixed(0)}g',
-                            color: AppTheme.accentBlue,
+                            color: AppTheme.accentCoral,
                           ),
                           const SizedBox(width: 8),
                           MacroCard(
                             label: 'Carbs',
                             value: '${totalCarbs.toStringAsFixed(0)}g',
-                            color: AppTheme.accentOrange,
+                            color: AppTheme.accentAmber,
                           ),
                           const SizedBox(width: 8),
                           MacroCard(
                             label: 'Fats',
                             value: '${totalFats.toStringAsFixed(0)}g',
-                            color: AppTheme.accentRed,
+                            color: AppTheme.accentPurple,
                           ),
                         ],
                       ),
@@ -211,23 +250,31 @@ class _NutritionScreenState extends State<NutritionScreen> {
               Expanded(
                 child: entries.isEmpty
                     ? Center(
-                        child: Text(
-                          'No meals logged yet today.\nTap + to add your first meal!',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(color: AppTheme.textSecondary),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: const [
+                            Icon(Icons.restaurant_rounded, color: AppTheme.surfaceMuted, size: 48),
+                            SizedBox(height: 12),
+                            Text(
+                              'No meals logged yet today.\nTap + to add your first meal!',
+                              textAlign: TextAlign.center,
+                              style: TextStyle(color: AppTheme.textSecondary, fontSize: 14),
+                            ),
+                          ],
                         ),
                       )
                     : ListView.separated(
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        padding: const EdgeInsets.only(left: 20, right: 20, bottom: 100),
                         itemCount: entries.length,
-                        separatorBuilder: (_, index) => const SizedBox(height: 10),
+                        separatorBuilder: (_, index) => const SizedBox(height: 12),
                         itemBuilder: (context, index) {
                           final item = entries[index];
                           return Container(
-                            padding: const EdgeInsets.all(14),
+                            padding: const EdgeInsets.all(16),
                             decoration: BoxDecoration(
                               color: AppTheme.surface,
-                              borderRadius: BorderRadius.circular(12),
+                              borderRadius: BorderRadius.circular(18),
+                              border: Border.all(color: AppTheme.surfaceBorder),
                             ),
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -239,13 +286,14 @@ class _NutritionScreenState extends State<NutritionScreen> {
                                       item.mealName,
                                       style: const TextStyle(
                                         fontSize: 16,
-                                        fontWeight: FontWeight.bold,
+                                        fontWeight: FontWeight.w800,
+                                        color: Colors.white,
                                       ),
                                     ),
                                     const SizedBox(height: 4),
                                     Text(
-                                      'P: ${item.proteinG.toStringAsFixed(0)}g  C: ${item.carbsG.toStringAsFixed(0)}g  F: ${item.fatsG.toStringAsFixed(0)}g',
-                                      style: TextStyle(
+                                      'P: ${item.proteinG.toStringAsFixed(0)}g  •  C: ${item.carbsG.toStringAsFixed(0)}g  •  F: ${item.fatsG.toStringAsFixed(0)}g',
+                                      style: const TextStyle(
                                         fontSize: 12,
                                         color: AppTheme.textSecondary,
                                       ),
@@ -255,8 +303,8 @@ class _NutritionScreenState extends State<NutritionScreen> {
                                 Text(
                                   '${item.calories} kcal',
                                   style: const TextStyle(
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 15,
+                                    fontWeight: FontWeight.w900,
+                                    fontSize: 16,
                                     color: AppTheme.primary,
                                   ),
                                 ),

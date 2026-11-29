@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import '../../../core/theme/app_theme.dart';
-import '../models/exercise.dart';
 import 'create_plan_screen.dart';
 
 class WorkoutScreen extends StatefulWidget {
@@ -11,185 +10,279 @@ class WorkoutScreen extends StatefulWidget {
 }
 
 class _WorkoutScreenState extends State<WorkoutScreen> {
-  String _selectedMuscle = 'All';
-  final List<String> _muscleCategories = [
-    'All',
+  String _selectedCategory = 'Full Body';
+  final List<String> _categories = [
+    'Full Body',
     'Chest',
-    'Back',
+    'Abs',
     'Legs',
-    'Shoulders',
+    'Glutes',
     'Arms',
+    'Yoga',
+  ];
+
+  final List<Map<String, dynamic>> _workoutPrograms = [
+    {
+      'title': 'Legs Program',
+      'subtitle': 'Engage your core with this quick intense session',
+      'duration': '15 min',
+      'reps': '4 reps',
+      'category': 'Legs',
+      'color': const Color(0xFF2A201C),
+    },
+    {
+      'title': 'Chest & Triceps Blast',
+      'subtitle': 'Bench press, incline dumbbells, and cable flyes',
+      'duration': '30 min',
+      'reps': '5 sets',
+      'category': 'Chest',
+      'color': const Color(0xFF1E2420),
+    },
+    {
+      'title': 'Core Crusher',
+      'subtitle': 'Dynamic routines for a toned midsection',
+      'duration': '25 min',
+      'reps': '2 reps',
+      'category': 'Abs',
+      'color': const Color(0xFF1E222A),
+    },
+    {
+      'title': 'Shoulder Shaper',
+      'subtitle': 'Exercises focusing on shoulder definition and press',
+      'duration': '18 min',
+      'reps': '5 reps',
+      'category': 'Arms',
+      'color': const Color(0xFF271F2A),
+    },
   ];
 
   @override
   Widget build(BuildContext context) {
-    final filteredExercises = _selectedMuscle == 'All'
-        ? Exercise.defaultExercises
-        : Exercise.defaultExercises
-            .where((e) => e.targetMuscle == _selectedMuscle)
+    final filtered = _selectedCategory == 'Full Body'
+        ? _workoutPrograms
+        : _workoutPrograms
+            .where((w) => w['category'] == _selectedCategory)
             .toList();
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Workouts'),
-        actions: [
-          TextButton.icon(
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => const CreatePlanScreen(),
-                ),
-              );
-            },
-            icon: const Icon(Icons.add, color: AppTheme.primary, size: 20),
-            label: const Text(
-              'New Plan',
-              style: TextStyle(
-                color: AppTheme.primary,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-          ),
-        ],
-      ),
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Muscle Filter Chips
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            child: Row(
-              children: _muscleCategories.map((muscle) {
-                final isSelected = _selectedMuscle == muscle;
-                return Padding(
-                  padding: const EdgeInsets.only(right: 8.0),
-                  child: FilterChip(
-                    label: Text(muscle),
-                    selected: isSelected,
-                    onSelected: (selected) {
-                      setState(() {
-                        _selectedMuscle = muscle;
-                      });
-                    },
-                    selectedColor: AppTheme.primary,
-                    checkmarkColor: Colors.black,
-                    labelStyle: TextStyle(
-                      color: isSelected ? Colors.black : AppTheme.textPrimary,
-                      fontWeight:
-                          isSelected ? FontWeight.bold : FontWeight.w500,
-                    ),
-                    backgroundColor: AppTheme.surfaceLight,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                  ),
-                );
-              }).toList(),
-            ),
-          ),
-
-          const SizedBox(height: 8),
-
-          // Exercise List Header
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  '${filteredExercises.length} Exercises',
-                  style: TextStyle(
-                    color: AppTheme.textSecondary,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                Text(
-                  'Muscle: $_selectedMuscle',
-                  style: const TextStyle(
-                    color: AppTheme.primary,
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ],
-            ),
-          ),
-
-          // Exercise ListView
-          Expanded(
-            child: ListView.separated(
-              padding: const EdgeInsets.all(16),
-              itemCount: filteredExercises.length,
-              separatorBuilder: (context, index) => const SizedBox(height: 12),
-              itemBuilder: (context, index) {
-                final exercise = filteredExercises[index];
-                return Container(
-                  padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    color: AppTheme.surface,
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: AppTheme.surfaceLight),
-                  ),
-                  child: Row(
-                    children: [
-                      Container(
-                        width: 48,
-                        height: 48,
-                        decoration: BoxDecoration(
-                          color: AppTheme.primary.withValues(alpha: 0.12),
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: const Icon(
-                          Icons.fitness_center_rounded,
-                          color: AppTheme.primary,
+      backgroundColor: AppTheme.background,
+      body: SafeArea(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Top Bar: ← Workouts + Add button
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Row(
+                    children: const [
+                      Icon(Icons.arrow_back_rounded, color: Colors.white, size: 24),
+                      SizedBox(width: 14),
+                      Text(
+                        'Workouts',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 22,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: -0.5,
                         ),
                       ),
-                      const SizedBox(width: 16),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                    ],
+                  ),
+                  IconButton(
+                    icon: const Icon(Icons.add_rounded, color: AppTheme.primary, size: 28),
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (_) => const CreatePlanScreen()),
+                      );
+                    },
+                  ),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 8),
+
+            // Exact Pill Search Bar from screenshot
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20.0),
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+                decoration: BoxDecoration(
+                  color: AppTheme.surfaceMuted,
+                  borderRadius: BorderRadius.circular(32),
+                  border: Border.all(color: AppTheme.surfaceBorder, width: 1.2),
+                ),
+                child: Row(
+                  children: const [
+                    Icon(Icons.search_rounded, color: AppTheme.textSecondary, size: 20),
+                    SizedBox(width: 12),
+                    Text(
+                      'Search Workouts',
+                      style: TextStyle(
+                        color: AppTheme.textSecondary,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+
+            const SizedBox(height: 16),
+
+            // Category Chips matching screenshot (Full Body = solid white pill)
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: Row(
+                children: _categories.map((cat) {
+                  final isSelected = _selectedCategory == cat;
+                  return Padding(
+                    padding: const EdgeInsets.only(right: 8.0),
+                    child: GestureDetector(
+                      onTap: () => setState(() => _selectedCategory = cat),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                        decoration: BoxDecoration(
+                          color: isSelected ? Colors.white : AppTheme.surface,
+                          borderRadius: BorderRadius.circular(24),
+                          border: Border.all(
+                            color: isSelected ? Colors.white : AppTheme.surfaceBorder,
+                          ),
+                        ),
+                        child: Text(
+                          cat,
+                          style: TextStyle(
+                            color: isSelected ? Colors.black : AppTheme.textSecondary,
+                            fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
+                            fontSize: 13,
+                          ),
+                        ),
+                      ),
+                    ),
+                  );
+                }).toList(),
+              ),
+            ),
+
+            const SizedBox(height: 16),
+
+            // Workout Cards List
+            Expanded(
+              child: ListView.separated(
+                padding: const EdgeInsets.only(left: 20, right: 20, bottom: 100),
+                itemCount: filtered.length,
+                separatorBuilder: (_, index) => const SizedBox(height: 16),
+                itemBuilder: (context, index) {
+                  final prog = filtered[index];
+                  return Container(
+                    height: 180,
+                    decoration: BoxDecoration(
+                      color: prog['color'] as Color,
+                      borderRadius: BorderRadius.circular(24),
+                      border: Border.all(color: AppTheme.surfaceBorder),
+                      image: const DecorationImage(
+                        image: NetworkImage(
+                          'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=600&auto=format&fit=crop&q=80',
+                        ),
+                        fit: BoxFit.cover,
+                        opacity: 0.28,
+                      ),
+                    ),
+                    padding: const EdgeInsets.all(20),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        // Pills Row: Duration & Reps
+                        Row(
                           children: [
-                            Text(
-                              exercise.name,
-                              style: const TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.bold,
-                                color: AppTheme.textPrimary,
+                            Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                              decoration: BoxDecoration(
+                                color: Colors.black.withValues(alpha: 0.6),
+                                borderRadius: BorderRadius.circular(20),
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  const Icon(Icons.timer_outlined, color: Colors.white, size: 13),
+                                  const SizedBox(width: 4),
+                                  Text(
+                                    prog['duration'],
+                                    style: const TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
-                            const SizedBox(height: 4),
-                            Text(
-                              '${exercise.targetMuscle} • ${exercise.equipment}',
-                              style: TextStyle(
-                                fontSize: 13,
-                                color: AppTheme.textSecondary,
+                            const SizedBox(width: 8),
+                            Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                              decoration: BoxDecoration(
+                                color: Colors.black.withValues(alpha: 0.6),
+                                borderRadius: BorderRadius.circular(20),
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  const Icon(Icons.refresh_rounded, color: Colors.white, size: 13),
+                                  const SizedBox(width: 4),
+                                  Text(
+                                    prog['reps'],
+                                    style: const TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
                           ],
                         ),
-                      ),
-                      IconButton(
-                        icon: const Icon(Icons.add_circle_outline_rounded,
-                            color: AppTheme.primary),
-                        onPressed: () {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text('Added ${exercise.name} to workout'),
-                              duration: const Duration(seconds: 1),
+
+                        // Title & Subtitle
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              prog['title'],
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 20,
+                                fontWeight: FontWeight.w800,
+                                letterSpacing: -0.4,
+                              ),
                             ),
-                          );
-                        },
-                      ),
-                    ],
-                  ),
-                );
-              },
+                            const SizedBox(height: 4),
+                            Text(
+                              prog['subtitle'],
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                color: AppTheme.textSecondary,
+                                fontSize: 13,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  );
+                },
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

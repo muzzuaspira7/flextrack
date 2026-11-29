@@ -10,7 +10,7 @@ void main() async {
   try {
     await SupabaseConfig.initialize();
   } catch (_) {
-    // Allows preview and offline running without live Supabase credentials
+    // Allows preview without blocking
   }
 
   runApp(const FlexTrackApp());
@@ -30,7 +30,7 @@ class FlexTrackApp extends StatelessWidget {
       child: MaterialApp(
         title: 'FlexTrack',
         debugShowCheckedModeBanner: false,
-        theme: AppTheme.lightTheme,
+        theme: AppTheme.darkTheme,
         home: const AuthScreen(),
       ),
     );

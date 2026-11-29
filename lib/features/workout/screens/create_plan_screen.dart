@@ -18,21 +18,30 @@ class _CreatePlanScreenState extends State<CreatePlanScreen> {
       context: context,
       backgroundColor: AppTheme.surface,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       builder: (ctx) {
         return ListView.builder(
+          padding: const EdgeInsets.symmetric(vertical: 16),
           itemCount: Exercise.defaultExercises.length,
           itemBuilder: (ctx, index) {
             final ex = Exercise.defaultExercises[index];
             final isAdded = _selectedExercises.any((e) => e.id == ex.id);
 
             return ListTile(
-              leading: const Icon(Icons.fitness_center_rounded, color: AppTheme.primary),
-              title: Text(ex.name, style: const TextStyle(fontWeight: FontWeight.bold)),
-              subtitle: Text('${ex.targetMuscle} • ${ex.equipment}'),
+              leading: Container(
+                width: 38,
+                height: 38,
+                decoration: BoxDecoration(
+                  color: AppTheme.surfaceMuted,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: const Icon(Icons.fitness_center_rounded, color: AppTheme.primary, size: 20),
+              ),
+              title: Text(ex.name, style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white)),
+              subtitle: Text('${ex.targetMuscle} • ${ex.equipment}', style: const TextStyle(color: AppTheme.textSecondary)),
               trailing: Icon(
-                isAdded ? Icons.check_circle : Icons.add_circle_outline,
+                isAdded ? Icons.check_circle_rounded : Icons.add_circle_outline_rounded,
                 color: isAdded ? AppTheme.primary : AppTheme.textSecondary,
               ),
               onTap: () {
@@ -55,42 +64,54 @@ class _CreatePlanScreenState extends State<CreatePlanScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppTheme.background,
       appBar: AppBar(
         title: const Text('Create Workout Plan'),
       ),
       body: Padding(
-        padding: const EdgeInsets.all(16.0),
+        padding: const EdgeInsets.all(20.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             TextField(
               controller: _nameController,
-              decoration: const InputDecoration(
-                labelText: 'Plan Name (e.g. Chest & Triceps Blast)',
-                border: OutlineInputBorder(),
+              style: const TextStyle(color: Colors.white),
+              decoration: InputDecoration(
+                labelText: 'Plan Name (e.g. Chest & Triceps)',
+                labelStyle: const TextStyle(color: AppTheme.textSecondary),
+                filled: true,
+                fillColor: AppTheme.surfaceMuted,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(16),
+                  borderSide: const BorderSide(color: AppTheme.surfaceBorder),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(16),
+                  borderSide: const BorderSide(color: AppTheme.primary),
+                ),
               ),
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 24),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 const Text(
                   'Exercises in Plan',
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: Colors.white),
                 ),
                 TextButton.icon(
                   onPressed: _showAddExerciseModal,
-                  icon: const Icon(Icons.add, color: AppTheme.primary),
-                  label: const Text('Add', style: TextStyle(color: AppTheme.primary)),
+                  icon: const Icon(Icons.add, color: AppTheme.primary, size: 18),
+                  label: const Text('Add Exercise', style: TextStyle(color: AppTheme.primary, fontWeight: FontWeight.bold)),
                 ),
               ],
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 10),
             Expanded(
               child: _selectedExercises.isEmpty
                   ? Center(
                       child: Text(
-                        'No exercises added yet.\nTap "Add" to select exercises.',
+                        'No exercises selected.\nTap "Add Exercise" to start building your routine.',
                         textAlign: TextAlign.center,
                         style: TextStyle(color: AppTheme.textSecondary),
                       ),
@@ -99,19 +120,35 @@ class _CreatePlanScreenState extends State<CreatePlanScreen> {
                       itemCount: _selectedExercises.length,
                       itemBuilder: (context, index) {
                         final ex = _selectedExercises[index];
-                        return Card(
-                          margin: const EdgeInsets.only(bottom: 8),
-                          child: ListTile(
-                            title: Text(ex.name, style: const TextStyle(fontWeight: FontWeight.bold)),
-                            subtitle: Text('${ex.targetMuscle} • 3 sets'),
-                            trailing: IconButton(
-                              icon: const Icon(Icons.delete_outline, color: AppTheme.accentRed),
-                              onPressed: () {
-                                setState(() {
-                                  _selectedExercises.removeAt(index);
-                                });
-                              },
-                            ),
+                        return Container(
+                          margin: const EdgeInsets.only(bottom: 10),
+                          padding: const EdgeInsets.all(14),
+                          decoration: BoxDecoration(
+                            color: AppTheme.surface,
+                            borderRadius: BorderRadius.circular(16),
+                            border: Border.all(color: AppTheme.surfaceBorder),
+                          ),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(ex.name, style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white)),
+                                    const SizedBox(height: 2),
+                                    Text('${ex.targetMuscle} • 3 sets', style: const TextStyle(color: AppTheme.textSecondary, fontSize: 12)),
+                                  ],
+                                ),
+                              ),
+                              IconButton(
+                                icon: const Icon(Icons.delete_outline, color: Color(0xFFEF4444)),
+                                onPressed: () {
+                                  setState(() {
+                                    _selectedExercises.removeAt(index);
+                                  });
+                                },
+                              ),
+                            ],
                           ),
                         );
                       },
@@ -127,8 +164,9 @@ class _CreatePlanScreenState extends State<CreatePlanScreen> {
                 backgroundColor: AppTheme.primary,
                 foregroundColor: Colors.black,
                 padding: const EdgeInsets.symmetric(vertical: 16),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
               ),
-              child: const Text('Save Workout Plan', style: TextStyle(fontWeight: FontWeight.bold)),
+              child: const Text('Save Workout Plan', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
             ),
           ],
         ),
