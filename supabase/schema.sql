@@ -64,3 +64,41 @@ on public.progress_photos for all
 to authenticated
 using (auth.uid() = user_id)
 with check (auth.uid() = user_id);
+
+-- 5. Workout Plans Table (Custom user-built routines like "Push Day")
+create table if not exists public.workout_plans (
+  id uuid primary key default uuid_generate_v4(),
+  user_id uuid references auth.users(id) on delete cascade not null,
+  name text not null,
+  category text not null default 'Full Body',
+  exercises jsonb not null default '[]'::jsonb,
+  created_at timestamptz not null default now()
+);
+
+alter table public.workout_plans enable row level security;
+
+create policy "Users can manage their own workout plans"
+on public.workout_plans for all
+to authenticated
+using (auth.uid() = user_id)
+with check (auth.uid() = user_id);
+
+-- 6. Daily Activities Table (Steps, Active Calories, Distance with Daily Reset)
+create table if not exists public.daily_activities (
+  id uuid primary key default uuid_generate_v4(),
+  user_id uuid references auth.users(id) on delete cascade not null,
+  activity_date date not null default current_date,
+  steps int not null default 0,
+  active_calories int not null default 0,
+  distance_km numeric(6, 2) not null default 0.0,
+  created_at timestamptz not null default now(),
+  unique(user_id, activity_date)
+);
+
+alter table public.daily_activities enable row level security;
+
+create policy "Users can manage their own daily activities"
+on public.daily_activities for all
+to authenticated
+using (auth.uid() = user_id)
+with check (auth.uid() = user_id);

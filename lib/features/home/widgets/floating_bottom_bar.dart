@@ -14,27 +14,28 @@ class FloatingBottomBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
       decoration: BoxDecoration(
         color: AppTheme.surface,
         borderRadius: BorderRadius.circular(36),
         border: Border.all(color: AppTheme.surfaceBorder, width: 1.2),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.6),
-            blurRadius: 24,
-            offset: const Offset(0, 8),
+            color: Colors.black.withValues(alpha: 0.65),
+            blurRadius: 28,
+            offset: const Offset(0, 10),
           ),
         ],
       ),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
           _buildItem(0, Icons.home_rounded, 'Home'),
-          _buildItem(1, Icons.insights_rounded, 'Analytics'),
+          _buildItem(1, Icons.restaurant_rounded, 'Nutrition'),
           _buildItem(2, Icons.fitness_center_rounded, 'Workouts'),
-          _buildItem(3, Icons.person_rounded, 'Profile'),
+          _buildItem(3, Icons.camera_alt_rounded, 'Photos'),
+          _buildItem(4, Icons.person_rounded, 'Profile'),
         ],
       ),
     );
@@ -45,7 +46,7 @@ class FloatingBottomBar extends StatelessWidget {
 
     if (isSelected) {
       return Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
         decoration: BoxDecoration(
           color: AppTheme.primary,
           borderRadius: BorderRadius.circular(28),
@@ -53,14 +54,14 @@ class FloatingBottomBar extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, color: Colors.black, size: 20),
-            const SizedBox(width: 8),
+            Icon(icon, color: Colors.black, size: 18),
+            const SizedBox(width: 6),
             Text(
               label,
               style: const TextStyle(
                 color: Colors.black,
-                fontWeight: FontWeight.w800,
-                fontSize: 13,
+                fontWeight: FontWeight.w900,
+                fontSize: 12,
               ),
             ),
           ],
@@ -69,7 +70,9 @@ class FloatingBottomBar extends StatelessWidget {
     }
 
     return IconButton(
-      icon: Icon(icon, color: AppTheme.textSecondary, size: 22),
+      constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
+      padding: EdgeInsets.zero,
+      icon: Icon(icon, color: AppTheme.textSecondary, size: 21),
       onPressed: () => onTap(index),
     );
   }

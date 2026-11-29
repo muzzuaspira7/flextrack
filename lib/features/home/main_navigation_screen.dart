@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import '../../core/theme/app_theme.dart';
 import '../dashboard/screens/dashboard_screen.dart';
-import '../workout/screens/workout_screen.dart';
 import '../nutrition/screens/nutrition_screen.dart';
+import '../workout/screens/workout_screen.dart';
+import '../progress_photos/screens/progress_photos_screen.dart';
 import '../profile/screens/profile_screen.dart';
 import 'widgets/floating_bottom_bar.dart';
 
@@ -20,6 +21,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
     DashboardScreen(),
     NutritionScreen(),
     WorkoutScreen(),
+    ProgressPhotosScreen(),
     ProfileScreen(),
   ];
 

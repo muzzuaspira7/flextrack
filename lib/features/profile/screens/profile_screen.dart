@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/supabase_config.dart';
 import '../../auth/screens/auth_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -7,6 +8,10 @@ class ProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final user = SupabaseConfig.client.auth.currentUser;
+    final userEmail = user?.email ?? 'Athlete';
+    final displayName = userEmail.split('@').first;
+
     return Scaffold(
       backgroundColor: AppTheme.background,
       appBar: AppBar(
@@ -14,10 +19,15 @@ class ProfileScreen extends StatelessWidget {
         actions: [
           IconButton(
             icon: const Icon(Icons.logout_rounded, color: AppTheme.accentCoral),
-            onPressed: () {
-              Navigator.of(context).pushReplacement(
-                MaterialPageRoute(builder: (_) => const AuthScreen()),
-              );
+            onPressed: () async {
+              try {
+                await SupabaseConfig.client.auth.signOut();
+              } catch (_) {}
+              if (context.mounted) {
+                Navigator.of(context).pushReplacement(
+                  MaterialPageRoute(builder: (_) => const AuthScreen()),
+                );
+              }
             },
           ),
         ],
@@ -38,28 +48,38 @@ class ProfileScreen extends StatelessWidget {
               child: Row(
                 children: [
                   Container(
-                    width: 60,
-                    height: 60,
+                    width: 56,
+                    height: 56,
                     decoration: BoxDecoration(
                       color: AppTheme.primary.withValues(alpha: 0.15),
                       shape: BoxShape.circle,
                     ),
-                    child: const Icon(Icons.person_rounded, size: 36, color: AppTheme.primary),
+                    child: const Icon(Icons.person_rounded, size: 32, color: AppTheme.primary),
                   ),
                   const SizedBox(width: 16),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: const [
-                      Text(
-                        'Muzammil',
-                        style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: Colors.white),
-                      ),
-                      SizedBox(height: 4),
-                      Text(
-                        'FlexTrack Member #1',
-                        style: TextStyle(color: AppTheme.textSecondary, fontSize: 13),
-                      ),
-                    ],
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          displayName,
+                          style: const TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.w800,
+                            color: Colors.white,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          userEmail,
+                          style: const TextStyle(
+                            color: AppTheme.textSecondary,
+                            fontSize: 13,
+                          ),
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ],
+                    ),
                   ),
                 ],
               ),
@@ -82,7 +102,7 @@ class ProfileScreen extends StatelessWidget {
               ),
               child: Column(
                 children: [
-                  _buildTargetRow('Daily Calories Goal', '2,400 kcal', AppTheme.primary),
+                  _buildTargetRow('Daily Calories Goal', '2,000 kcal', AppTheme.primary),
                   const Divider(color: AppTheme.surfaceBorder, height: 24),
                   _buildTargetRow('Protein Target', '150 g', AppTheme.accentCoral),
                   const Divider(color: AppTheme.surfaceBorder, height: 24),
@@ -95,60 +115,51 @@ class ProfileScreen extends StatelessWidget {
 
             const SizedBox(height: 24),
 
-            // Progress Photos Section
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                const Text(
-                  'Progress Photos',
-                  style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: Colors.white),
-                ),
-                TextButton.icon(
-                  onPressed: () {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: const Text('Connecting to Supabase storage bucket: progress-photos...'),
-                        behavior: SnackBarBehavior.floating,
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                      ),
-                    );
-                  },
-                  icon: const Icon(Icons.camera_alt_rounded, color: AppTheme.primary, size: 18),
-                  label: const Text('Upload', style: TextStyle(color: AppTheme.primary, fontWeight: FontWeight.w800)),
-                ),
-              ],
-            ),
-            const SizedBox(height: 12),
-
-            // Photos Grid
-            GridView.count(
-              crossAxisCount: 3,
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              crossAxisSpacing: 10,
-              mainAxisSpacing: 10,
-              children: List.generate(3, (index) {
-                return Container(
-                  decoration: BoxDecoration(
-                    color: AppTheme.surface,
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: AppTheme.surfaceBorder),
+            // Progress Photos Notice Card
+            Container(
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: AppTheme.surface,
+                borderRadius: BorderRadius.circular(24),
+                border: Border.all(color: AppTheme.surfaceBorder),
+              ),
+              child: Row(
+                children: [
+                  Container(
+                    width: 48,
+                    height: 48,
+                    decoration: BoxDecoration(
+                      color: AppTheme.surfaceMuted,
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: const Icon(Icons.camera_alt_rounded, color: AppTheme.primary, size: 24),
                   ),
-                  child: Center(
+                  const SizedBox(width: 16),
+                  Expanded(
                     child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        const Icon(Icons.add_photo_alternate_outlined, color: AppTheme.textSecondary),
-                        const SizedBox(height: 6),
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: const [
                         Text(
-                          'Week ${index + 1}',
-                          style: const TextStyle(color: AppTheme.textSecondary, fontSize: 11, fontWeight: FontWeight.w600),
+                          'Physique & Progress Photos',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 15,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                        SizedBox(height: 4),
+                        Text(
+                          'Front, side, and back angles with auto-date stamping are tracked in the bottom navigation Photos tab.',
+                          style: TextStyle(
+                            color: AppTheme.textSecondary,
+                            fontSize: 12,
+                          ),
                         ),
                       ],
                     ),
                   ),
-                );
-              }),
+                ],
+              ),
             ),
           ],
         ),
@@ -162,11 +173,18 @@ class ProfileScreen extends StatelessWidget {
       children: [
         Text(
           label,
-          style: const TextStyle(color: AppTheme.textSecondary, fontWeight: FontWeight.w600, fontSize: 14),
+          style: const TextStyle(color: AppTheme.textSecondary, fontSize: 14, fontWeight: FontWeight.w500),
         ),
-        Text(
-          value,
-          style: TextStyle(color: color, fontWeight: FontWeight.w800, fontSize: 15),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+          decoration: BoxDecoration(
+            color: color.withValues(alpha: 0.15),
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Text(
+            value,
+            style: TextStyle(color: color, fontWeight: FontWeight.w800, fontSize: 13),
+          ),
         ),
       ],
     );
